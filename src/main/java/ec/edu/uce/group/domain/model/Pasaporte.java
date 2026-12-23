@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -30,11 +31,9 @@ public class Pasaporte {
     //este pasapprte tiene una persona
     //no puede vivir sin una persona
 
-    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST}) //cada vex que persito en casacada
+    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST}, fetch = FetchType.LAZY) //cada vex que persito en casacada
         //para actulizacion utilizamos de esta forma {CascadeType.MERGE, CascadeType.PERSIST} ya sea 
         //hasta para elimnacion REMOVE
-
-
     @JoinColumn(name = "pasa_id_persona")//indico la columna con la cual va tener la relacion
     private Persona persona;
 
@@ -71,8 +70,7 @@ public class Pasaporte {
     
     @Override
     public String toString() {
-        return "Pasaporte [id=" + id + ", numero=" + numero + ", fechaEmision=" + fechaEmision + ", persona=" + persona
-                + "]";
+        return "Pasaporte [id=" + id + ", numero=" + numero + ", fechaEmision=" + fechaEmision + "]";
     }
 
     

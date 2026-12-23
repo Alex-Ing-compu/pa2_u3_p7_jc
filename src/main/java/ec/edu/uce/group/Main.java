@@ -45,8 +45,6 @@ public class Main implements QuarkusApplication {
                                                     //un desencadenamiento en cascada
 
 
-
-
         Pasaporte pas2 = new Pasaporte();
         pas2.setFechaEmision(LocalDate.now());
         pas2.setNumero("qwerty1342");
@@ -55,11 +53,17 @@ public class Main implements QuarkusApplication {
 
         */
 
-        Persona p = this.personaService.buscarPersonaPorId(4);
-        System.out.println(p);
+        //Persona p = this.personaService.buscarPersonaPorId(4);
+        //System.out.println(p);
 
+        
         Pasaporte pasaporte = this.pasaporteService.buscarPasaportePorId(3);
-        System.out.println(pasaporte);
+        System.out.println(pasaporte.getNumero());
+        System.out.println(pasaporte.getFechaEmision());
+
+        //Persona per = pasaporte.getPersona();
+        //System.out.println(per);
+
 
 
 

@@ -1,6 +1,5 @@
 package ec.edu.uce.group.domain.repositoyry;
 
-import ec.edu.uce.group.domain.model.Pasaporte;
 import ec.edu.uce.group.domain.model.Persona;
 
 public interface PersonaRepository {
