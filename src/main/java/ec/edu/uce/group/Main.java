@@ -1,10 +1,15 @@
 package ec.edu.uce.group;
 
 import java.time.LocalDate;
+import java.util.Arrays;
 
+import ec.edu.uce.group.aplication.ClienteService;
 import ec.edu.uce.group.aplication.PasaporteService;
+import ec.edu.uce.group.aplication.PedidoService;
 import ec.edu.uce.group.aplication.PersonaService;
+import ec.edu.uce.group.domain.model.Cliente;
 import ec.edu.uce.group.domain.model.Pasaporte;
+import ec.edu.uce.group.domain.model.Pedido;
 import ec.edu.uce.group.domain.model.Persona;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -19,6 +24,13 @@ public class Main implements QuarkusApplication {
 
     @Inject
     private PasaporteService pasaporteService;
+
+    @Inject
+    private PedidoService pedidoService;
+
+    @Inject
+    private ClienteService clienteService;
+
     public static void main(String[] args){
         Quarkus.run(Main.class,args);
     }
@@ -65,6 +77,33 @@ public class Main implements QuarkusApplication {
         //System.out.println(per);
 
 
+        //REALACION DE UNO A MUCHOS
+        
+        Cliente cliente = new Cliente();
+cliente.setCedula("1000235688");
+cliente.setNombre("Jhon");
+
+Pedido pedido1 = new Pedido();
+pedido1.setFecha(LocalDate.now());
+pedido1.setNumero("123456789");
+
+Pedido pedido2 = new Pedido();
+pedido2.setFecha(LocalDate.now());
+pedido2.setNumero("987654321");
+
+Pedido pedido3 = new Pedido();
+pedido3.setFecha(LocalDate.now());
+pedido3.setNumero("456789123");
+
+
+pedido1.setCliente(cliente);
+pedido2.setCliente(cliente);
+pedido3.setCliente(cliente);
+
+cliente.setPedidos(Arrays.asList(pedido1, pedido2, pedido3));
+
+// Guardar el cliente
+this.clienteService.insertarCliente(cliente);
 
 
         return 0;
